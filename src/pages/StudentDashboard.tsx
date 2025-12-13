@@ -46,7 +46,7 @@ const StudentDashboard = () => {
                   {t('welcomeBack')}, {user?.name}
                 </h1>
                 <p className="text-primary-foreground/80 capitalize">
-                  {user?.role === 'parent' ? 'Parent Dashboard' : 'Student Dashboard'}
+                  My Dashboard
                 </p>
               </div>
             </div>

@@ -54,10 +54,15 @@ const Footer = () => {
                 <Mail className="h-4 w-4" />
                 <span>info@chaitanyagurukula.edu</span>
               </a>
-              <div className="flex items-start gap-3 text-primary-foreground/80">
+              <a 
+                href="https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+              >
                 <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />
                 <span>123 Education Lane, Bangalore, Karnataka 560001</span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -66,26 +71,38 @@ const Footer = () => {
             <h3 className="font-heading font-semibold text-lg">{t('followUs')}</h3>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://facebook.com/chaitanyagurukula"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center hover:bg-primary-foreground/30 transition-colors"
+                aria-label="Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://twitter.com/chaitanyagurukula"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center hover:bg-primary-foreground/30 transition-colors"
+                aria-label="Twitter"
               >
                 <Twitter className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://instagram.com/chaitanyagurukula"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center hover:bg-primary-foreground/30 transition-colors"
+                aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="#"
+                href="https://youtube.com/@chaitanyagurukula"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center hover:bg-primary-foreground/30 transition-colors"
+                aria-label="YouTube"
               >
                 <Youtube className="h-5 w-5" />
               </a>
@@ -94,8 +111,10 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-primary-foreground/20 text-center text-primary-foreground/70 text-sm">
-          <p>© {currentYear} Chaitanya Gurukula. {t('allRightsReserved')}.</p>
+        <div className="mt-12 pt-8 border-t border-primary-foreground/20 text-center">
+          <p className="text-primary-foreground/60 text-sm">
+            © {currentYear} Chaitanya Gurukula. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

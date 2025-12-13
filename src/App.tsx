@@ -14,7 +14,7 @@ import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import TeacherDashboard from "./pages/TeacherDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
 import NotFound from "./pages/NotFound";
 
@@ -37,17 +37,17 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route
-                path="/teacher/upload-marks"
+                path="/admin"
                 element={
-                  <ProtectedRoute allowedRoles={['teacher']}>
-                    <TeacherDashboard />
+                  <ProtectedRoute adminOnly>
+                    <AdminDashboard />
                   </ProtectedRoute>
                 }
               />
               <Route
                 path="/dashboard"
                 element={
-                  <ProtectedRoute allowedRoles={['student', 'parent']}>
+                  <ProtectedRoute>
                     <StudentDashboard />
                   </ProtectedRoute>
                 }

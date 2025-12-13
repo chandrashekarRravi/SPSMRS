@@ -30,8 +30,8 @@ const Contact = () => {
   const contactInfo = [
     { icon: Phone, label: t('phone'), value: '+91 98765 43210', href: 'tel:+919876543210' },
     { icon: Mail, label: t('email'), value: 'info@chaitanyagurukula.edu', href: 'mailto:info@chaitanyagurukula.edu' },
-    { icon: MapPin, label: t('address'), value: '123 Education Lane, Bangalore, Karnataka 560001', href: '#' },
-    { icon: Clock, label: 'Office Hours', value: 'Mon - Sat: 8:00 AM - 5:00 PM', href: '#' },
+    { icon: MapPin, label: t('address'), value: '123 Education Lane, Bangalore, Karnataka 560001', href: 'https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001' },
+    { icon: Clock, label: 'Office Hours', value: 'Mon - Sat: 8:00 AM - 5:00 PM', href: 'https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001' },
   ];
 
   return (
@@ -119,6 +119,8 @@ const Contact = () => {
                     <a
                       key={index}
                       href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                       className="bg-card rounded-xl p-6 card-shadow hover:card-shadow-hover hover:-translate-y-1 transition-all duration-300 group"
                     >
                       <div className="w-12 h-12 rounded-xl hero-gradient flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -130,19 +132,18 @@ const Contact = () => {
                   ))}
                 </div>
 
-                {/* Map Placeholder */}
+                {/* Map Embed */}
                 <div className="bg-card rounded-2xl overflow-hidden card-shadow h-[300px]">
-                  <div className="w-full h-full bg-muted flex items-center justify-center">
-                    <div className="text-center p-8">
-                      <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                      <p className="text-muted-foreground">
-                        Interactive map would be displayed here
-                      </p>
-                      <p className="text-sm text-muted-foreground mt-2">
-                        123 Education Lane, Bangalore, Karnataka
-                      </p>
-                    </div>
-                  </div>
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9852110646!2d77.5945627!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzE3LjgiTiA3N8KwMzUnNDAuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="School Location"
+                  />
                 </div>
               </div>
             </div>
