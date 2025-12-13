@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { GraduationCap, User, Mail, Award, BookOpen } from 'lucide-react';
 
-const StudentDashboard = () => {
+const UserDashboard = () => {
   const { t } = useLanguage();
   const { user, getMarksForStudent } = useAuth();
 
@@ -174,4 +174,4 @@ const StudentDashboard = () => {
   );
 };
 
-export default StudentDashboard;
+export default UserDashboard;
