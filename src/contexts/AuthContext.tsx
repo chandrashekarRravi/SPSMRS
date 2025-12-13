@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export type UserRole = 'teacher' | 'parent' | 'student';
-
 export interface User {
   id: string;
   name: string;
   email: string;
-  role: UserRole;
+  isAdmin: boolean;
 }
 
 export interface StudentMarks {
@@ -23,12 +21,13 @@ export interface StudentMarks {
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string, role: UserRole) => boolean;
-  signup: (name: string, email: string, password: string, role: UserRole) => boolean;
+  login: (email: string, password: string) => boolean;
+  signup: (name: string, email: string, password: string) => boolean;
   logout: () => void;
   marks: StudentMarks[];
   addMarks: (marksData: StudentMarks) => void;
   getMarksForStudent: (studentEmail: string) => StudentMarks | undefined;
+  getAllMarks: () => StudentMarks[];
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -36,30 +35,47 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Mock users storage
 const mockUsers: User[] = [];
 
+// Admin credentials
+const ADMIN_EMAIL = 'admin@chaitanyagurukula.edu';
+const ADMIN_PASSWORD = 'admin123';
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [marks, setMarks] = useState<StudentMarks[]>([]);
 
-  const login = (email: string, password: string, role: UserRole): boolean => {
-    // Simple mock login - in production, validate against backend
-    const existingUser = mockUsers.find(u => u.email === email && u.role === role);
+  const login = (email: string, password: string): boolean => {
+    // Check for admin login
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      const adminUser: User = {
+        id: 'admin_001',
+        name: 'Administrator',
+        email: ADMIN_EMAIL,
+        isAdmin: true,
+      };
+      setUser(adminUser);
+      return true;
+    }
+
+    // Regular user login
+    const existingUser = mockUsers.find(u => u.email === email);
     if (existingUser) {
       setUser(existingUser);
       return true;
     }
+    
     // For demo, create user on login if doesn't exist
     const newUser: User = {
       id: `user_${Date.now()}`,
       name: email.split('@')[0],
       email,
-      role,
+      isAdmin: false,
     };
     mockUsers.push(newUser);
     setUser(newUser);
     return true;
   };
 
-  const signup = (name: string, email: string, password: string, role: UserRole): boolean => {
+  const signup = (name: string, email: string, password: string): boolean => {
     const existingUser = mockUsers.find(u => u.email === email);
     if (existingUser) {
       return false;
@@ -68,7 +84,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       id: `user_${Date.now()}`,
       name,
       email,
-      role,
+      isAdmin: false,
     };
     mockUsers.push(newUser);
     setUser(newUser);
@@ -95,6 +111,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return marks.find(m => m.studentId === studentEmail);
   };
 
+  const getAllMarks = (): StudentMarks[] => {
+    return marks;
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -106,6 +126,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         marks,
         addMarks,
         getMarksForStudent,
+        getAllMarks,
       }}
     >
       {children}

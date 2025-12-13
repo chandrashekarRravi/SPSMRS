@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/layout/Navbar';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useAuth, UserRole } from '@/contexts/AuthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { User, Lock, GraduationCap, Users, BookOpen } from 'lucide-react';
+import { User, Lock } from 'lucide-react';
 
 const Login = () => {
   const { t } = useLanguage();
@@ -18,34 +17,19 @@ const Login = () => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-    role: '' as UserRole | '',
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!formData.role) {
-      toast({
-        title: 'Error',
-        description: 'Please select a role',
-        variant: 'destructive',
-      });
-      return;
-    }
 
-    const success = login(formData.email, formData.password, formData.role as UserRole);
+    const success = login(formData.email, formData.password);
     
     if (success) {
       toast({
         title: 'Welcome back!',
         description: 'You have successfully logged in.',
       });
-      
-      if (formData.role === 'teacher') {
-        navigate('/teacher/upload-marks');
-      } else {
-        navigate('/dashboard');
-      }
+      navigate('/dashboard');
     } else {
       toast({
         title: 'Login Failed',
@@ -53,12 +37,6 @@ const Login = () => {
         variant: 'destructive',
       });
     }
-  };
-
-  const roleIcons = {
-    teacher: BookOpen,
-    parent: Users,
-    student: GraduationCap,
   };
 
   return (
@@ -108,38 +86,6 @@ const Login = () => {
                   />
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">{t('selectRole')}</label>
-                <Select
-                  value={formData.role}
-                  onValueChange={(value: UserRole) => setFormData({ ...formData, role: value })}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder={t('selectRole')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="teacher">
-                      <div className="flex items-center gap-2">
-                        <BookOpen className="h-4 w-4" />
-                        {t('teacher')}
-                      </div>
-                    </SelectItem>
-                    <SelectItem value="parent">
-                      <div className="flex items-center gap-2">
-                        <Users className="h-4 w-4" />
-                        {t('parent')}
-                      </div>
-                    </SelectItem>
-                    <SelectItem value="student">
-                      <div className="flex items-center gap-2">
-                        <GraduationCap className="h-4 w-4" />
-                        {t('student')}
-                      </div>
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
               </div>
 
               <Button type="submit" size="lg" className="w-full">
