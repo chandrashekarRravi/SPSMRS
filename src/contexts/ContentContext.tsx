@@ -1,10 +1,23 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
+export interface EventImage {
+  id: string;
+  url: string;
+}
+
+export interface EventVideo {
+  id: string;
+  url: string;
+  title: string;
+}
+
 export interface Event {
   id: string;
   date: string;
   title: { en: string; kn: string };
   description?: { en: string; kn: string };
+  images?: EventImage[];
+  videos?: EventVideo[];
 }
 
 export interface GalleryImage {
@@ -26,6 +39,7 @@ interface ContentContextType {
   photos: GalleryImage[];
   videos: GalleryVideo[];
   addEvent: (event: Omit<Event, 'id'>) => void;
+  updateEvent: (id: string, updates: Partial<Event>) => void;
   deleteEvent: (id: string) => void;
   addPhoto: (photo: Omit<GalleryImage, 'id'>) => void;
   deletePhoto: (id: string) => void;
@@ -75,6 +89,10 @@ export const ContentProvider: React.FC<{ children: ReactNode }> = ({ children })
     setEvents(prev => [...prev, { ...event, id: `event_${Date.now()}` }]);
   };
 
+  const updateEvent = (id: string, updates: Partial<Event>) => {
+    setEvents(prev => prev.map(e => e.id === id ? { ...e, ...updates } : e));
+  };
+
   const deleteEvent = (id: string) => {
     setEvents(prev => prev.filter(e => e.id !== id));
   };
@@ -102,6 +120,7 @@ export const ContentProvider: React.FC<{ children: ReactNode }> = ({ children })
         photos,
         videos,
         addEvent,
+        updateEvent,
         deleteEvent,
         addPhoto,
         deletePhoto,

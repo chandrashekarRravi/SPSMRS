@@ -1,15 +1,16 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useContent } from '@/contexts/ContentContext';
-import { Target, Eye, Heart, Users, Award, BookOpen, Calendar } from 'lucide-react';
+import { Target, Eye, Heart, Users, Award, BookOpen, Calendar, ArrowRight } from 'lucide-react';
 
 const About = () => {
   const { t, language } = useLanguage();
   const { events } = useContent();
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (location.hash === '#events') {
@@ -123,7 +124,8 @@ const About = () => {
               {events.map((event) => (
                 <div
                   key={event.id}
-                  className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover hover:-translate-y-1 transition-all duration-300"
+                  onClick={() => navigate(`/event/${event.id}`)}
+                  className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
                 >
                   <div className="flex items-start gap-4">
                     <div className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-center min-w-[70px]">
@@ -131,14 +133,18 @@ const About = () => {
                       <div className="text-xs opacity-80">{event.date.split(' ')[0]}</div>
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-heading text-lg font-semibold text-foreground mb-2">
+                      <h3 className="font-heading text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                         {event.title[language]}
                       </h3>
                       {event.description && (
-                        <p className="text-muted-foreground text-sm leading-relaxed">
+                        <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
                           {event.description[language]}
                         </p>
                       )}
+                      <div className="flex items-center gap-1 text-primary text-sm mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        {language === 'en' ? 'View Details' : 'ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ'}
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
                     </div>
                   </div>
                 </div>
