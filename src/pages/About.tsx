@@ -1,10 +1,26 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Target, Eye, Heart, Users, Award, BookOpen } from 'lucide-react';
+import { useContent } from '@/contexts/ContentContext';
+import { Target, Eye, Heart, Users, Award, BookOpen, Calendar } from 'lucide-react';
 
 const About = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { events } = useContent();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === '#events') {
+      const element = document.getElementById('events');
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, [location]);
 
   const values = [
     { icon: Heart, title: 'Integrity', desc: 'Building character through honesty and ethical behavior' },
@@ -87,8 +103,52 @@ const About = () => {
           </div>
         </section>
 
+        {/* Upcoming Events Section */}
+        <section id="events" className="py-16 md:py-24 bg-background scroll-mt-20">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <div className="w-16 h-16 rounded-2xl hero-gradient flex items-center justify-center mx-auto mb-6">
+                <Calendar className="h-8 w-8 text-primary-foreground" />
+              </div>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+                {language === 'en' ? 'Upcoming Events' : 'ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು'}
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                {language === 'en' 
+                  ? 'Stay updated with our school activities and important dates' 
+                  : 'ನಮ್ಮ ಶಾಲೆಯ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಪ್ರಮುಖ ದಿನಾಂಕಗಳೊಂದಿಗೆ ನವೀಕೃತವಾಗಿರಿ'}
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {events.map((event) => (
+                <div
+                  key={event.id}
+                  className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-center min-w-[70px]">
+                      <div className="text-lg font-bold">{event.date.split(' ')[1] || event.date}</div>
+                      <div className="text-xs opacity-80">{event.date.split(' ')[0]}</div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-heading text-lg font-semibold text-foreground mb-2">
+                        {event.title[language]}
+                      </h3>
+                      {event.description && (
+                        <p className="text-muted-foreground text-sm leading-relaxed">
+                          {event.description[language]}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* History */}
-        <section className="py-16 md:py-24 bg-background">
+        <section className="py-16 md:py-24 bg-muted">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
