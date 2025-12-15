@@ -1,17 +1,11 @@
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useContent } from '@/contexts/ContentContext';
 import { Calendar } from 'lucide-react';
-
-const events = [
-  { date: 'Dec 15', title: { en: 'Annual Day Celebration', kn: 'ವಾರ್ಷಿಕ ದಿನ ಆಚರಣೆ' } },
-  { date: 'Dec 20', title: { en: 'Christmas Carnival', kn: 'ಕ್ರಿಸ್ಮಸ್ ಕಾರ್ನಿವಲ್' } },
-  { date: 'Jan 5', title: { en: 'Science Exhibition', kn: 'ವಿಜ್ಞಾನ ಪ್ರದರ್ಶನ' } },
-  { date: 'Jan 15', title: { en: 'Sports Meet', kn: 'ಕ್ರೀಡಾಕೂಟ' } },
-  { date: 'Jan 26', title: { en: 'Republic Day Program', kn: 'ಗಣರಾಜ್ಯೋತ್ಸವ ಕಾರ್ಯಕ್ರಮ' } },
-  { date: 'Feb 10', title: { en: 'Parent-Teacher Meeting', kn: 'ಪೋಷಕ-ಶಿಕ್ಷಕ ಸಭೆ' } },
-];
 
 const EventsTicker = () => {
   const { language, t } = useLanguage();
+  const { events } = useContent();
 
   // Double the events for seamless loop
   const doubledEvents = [...events, ...events];
@@ -27,18 +21,19 @@ const EventsTicker = () => {
       <div className="relative">
         <div className="flex animate-ticker">
           {doubledEvents.map((event, index) => (
-            <div
+            <Link
               key={index}
-              className="flex-shrink-0 px-8 py-2 flex items-center gap-4"
+              to="/about#events"
+              className="flex-shrink-0 px-8 py-2 flex items-center gap-4 hover:bg-primary-foreground/10 transition-colors cursor-pointer"
             >
               <span className="bg-secondary text-secondary-foreground px-3 py-1 rounded-full text-sm font-medium">
                 {event.date}
               </span>
-              <span className="text-primary-foreground whitespace-nowrap">
+              <span className="text-primary-foreground whitespace-nowrap hover:underline">
                 {event.title[language]}
               </span>
               <span className="text-primary-foreground/30">•</span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

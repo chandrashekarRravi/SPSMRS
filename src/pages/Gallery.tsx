@@ -2,33 +2,13 @@ import { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useContent } from '@/contexts/ContentContext';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Image, Video, X, Play } from 'lucide-react';
 
-const photos = [
-  { url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&q=80', category: 'Classroom' },
-  { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80', category: 'Campus' },
-  { url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80', category: 'Activities' },
-  { url: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80', category: 'Students' },
-  { url: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80', category: 'Events' },
-  { url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80', category: 'Classroom' },
-  { url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80', category: 'Library' },
-  { url: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80', category: 'Study' },
-  { url: 'https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80', category: 'Campus' },
-  { url: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80', category: 'Activities' },
-  { url: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&q=80', category: 'Sports' },
-  { url: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80', category: 'Events' },
-];
-
-const videos = [
-  { thumbnail: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80', title: 'Annual Day 2023', duration: '15:30' },
-  { thumbnail: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80', title: 'Sports Day Highlights', duration: '8:45' },
-  { thumbnail: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80', title: 'Science Fair 2023', duration: '12:20' },
-  { thumbnail: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80', title: 'Library Tour', duration: '5:15' },
-];
-
 const Gallery = () => {
   const { t } = useLanguage();
+  const { photos, videos } = useContent();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
@@ -70,9 +50,9 @@ const Gallery = () => {
 
               <TabsContent value="photos" className="mt-0">
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                  {photos.map((photo, index) => (
+                  {photos.map((photo) => (
                     <div
-                      key={index}
+                      key={photo.id}
                       className="relative overflow-hidden rounded-xl card-shadow hover:card-shadow-hover transition-all duration-300 group cursor-pointer"
                       onClick={() => setSelectedImage(photo.url)}
                     >
@@ -95,9 +75,9 @@ const Gallery = () => {
 
               <TabsContent value="videos" className="mt-0">
                 <div className="grid md:grid-cols-2 gap-6">
-                  {videos.map((video, index) => (
+                  {videos.map((video) => (
                     <div
-                      key={index}
+                      key={video.id}
                       className="relative overflow-hidden rounded-xl card-shadow hover:card-shadow-hover transition-all duration-300 group cursor-pointer"
                     >
                       <div className="aspect-video">
