@@ -4,7 +4,7 @@ import Footer from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useContent } from '@/contexts/ContentContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { Calendar, ArrowLeft, Plus, Trash2, Image, Video } from 'lucide-react';
+import { Calendar, ArrowLeft, Plus, Trash2, Image, Video, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -46,6 +46,20 @@ const EventDetails = () => {
       </div>
     );
   }
+
+  const handleImageFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (readerEvent) => {
+      const dataUrl = readerEvent.target?.result as string;
+      const updatedImages = [...(event.images || []), { id: `img_${Date.now()}`, url: dataUrl }];
+      updateEvent(event.id, { images: updatedImages });
+      toast({ title: 'Success', description: 'Image added successfully' });
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleAddImage = () => {
     if (!newImageUrl.trim()) {
@@ -197,7 +211,16 @@ const EventDetails = () => {
 
                 {/* Admin Add Image Form */}
                 {isAdmin && (
-                  <div className="bg-muted rounded-xl p-4 mb-6">
+                  <div className="bg-muted rounded-xl p-4 mb-6 space-y-3">
+                    <div className="flex gap-2 items-center">
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageFileUpload}
+                        className="cursor-pointer flex-1"
+                      />
+                      <span className="text-muted-foreground text-sm">or</span>
+                    </div>
                     <div className="flex gap-2">
                       <Input
                         placeholder="Image URL"
@@ -205,9 +228,9 @@ const EventDetails = () => {
                         onChange={(e) => setNewImageUrl(e.target.value)}
                         className="flex-1"
                       />
-                      <Button onClick={handleAddImage}>
+                      <Button onClick={handleAddImage} disabled={!newImageUrl.trim()}>
                         <Plus className="h-4 w-4 mr-1" />
-                        Add
+                        Add URL
                       </Button>
                     </div>
                   </div>

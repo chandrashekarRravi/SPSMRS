@@ -57,6 +57,7 @@ const AdminDashboard = () => {
     thumbnail: '',
     title: '',
     duration: '',
+    videoUrl: '',
   });
 
   const handleAddEvent = (e: React.FormEvent) => {
@@ -74,6 +75,18 @@ const AdminDashboard = () => {
     setNewEvent({ date: '', titleEn: '', titleKn: '', descriptionEn: '', descriptionKn: '' });
   };
 
+  const handlePhotoFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      setNewPhoto({ ...newPhoto, url: dataUrl });
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleAddPhoto = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPhoto.url || !newPhoto.category) {
@@ -85,15 +98,27 @@ const AdminDashboard = () => {
     setNewPhoto({ url: '', category: '' });
   };
 
+  const handleVideoThumbnailUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string;
+      setNewVideo({ ...newVideo, thumbnail: dataUrl });
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleAddVideo = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newVideo.thumbnail || !newVideo.title) {
       toast({ title: 'Error', description: 'Please fill required fields', variant: 'destructive' });
       return;
     }
-    addVideo(newVideo);
+    addVideo({ thumbnail: newVideo.thumbnail, title: newVideo.title, duration: newVideo.duration, videoUrl: newVideo.videoUrl });
     toast({ title: 'Success!', description: 'Video added successfully' });
-    setNewVideo({ thumbnail: '', title: '', duration: '' });
+    setNewVideo({ thumbnail: '', title: '', duration: '', videoUrl: '' });
   };
 
   const quickLinks = [
@@ -275,13 +300,16 @@ const AdminDashboard = () => {
                   <form onSubmit={handleAddPhoto} className="space-y-4">
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-foreground">Image URL*</label>
+                        <label className="text-sm font-medium text-foreground">Upload Image*</label>
                         <Input
-                          value={newPhoto.url}
-                          onChange={(e) => setNewPhoto({ ...newPhoto, url: e.target.value })}
-                          placeholder="https://example.com/image.jpg"
-                          required
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoFileUpload}
+                          className="cursor-pointer"
                         />
+                        {newPhoto.url && (
+                          <img src={newPhoto.url} alt="Preview" className="w-20 h-20 object-cover rounded-lg mt-2" />
+                        )}
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-medium text-foreground">Category*</label>
@@ -293,7 +321,7 @@ const AdminDashboard = () => {
                         />
                       </div>
                     </div>
-                    <Button type="submit" className="gap-2">
+                    <Button type="submit" className="gap-2" disabled={!newPhoto.url}>
                       <Plus className="h-4 w-4" />
                       Add Photo
                     </Button>
@@ -342,15 +370,18 @@ const AdminDashboard = () => {
                     Add New Video
                   </h2>
                   <form onSubmit={handleAddVideo} className="space-y-4">
-                    <div className="grid md:grid-cols-3 gap-4">
+                    <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <label className="text-sm font-medium text-foreground">Thumbnail URL*</label>
+                        <label className="text-sm font-medium text-foreground">Upload Thumbnail*</label>
                         <Input
-                          value={newVideo.thumbnail}
-                          onChange={(e) => setNewVideo({ ...newVideo, thumbnail: e.target.value })}
-                          placeholder="https://example.com/thumbnail.jpg"
-                          required
+                          type="file"
+                          accept="image/*"
+                          onChange={handleVideoThumbnailUpload}
+                          className="cursor-pointer"
                         />
+                        {newVideo.thumbnail && (
+                          <img src={newVideo.thumbnail} alt="Thumbnail preview" className="w-20 h-20 object-cover rounded-lg mt-2" />
+                        )}
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-medium text-foreground">Title*</label>
@@ -359,6 +390,16 @@ const AdminDashboard = () => {
                           onChange={(e) => setNewVideo({ ...newVideo, title: e.target.value })}
                           placeholder="Video title"
                           required
+                        />
+                      </div>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-foreground">Video URL (YouTube embed)</label>
+                        <Input
+                          value={newVideo.videoUrl}
+                          onChange={(e) => setNewVideo({ ...newVideo, videoUrl: e.target.value })}
+                          placeholder="https://youtube.com/embed/..."
                         />
                       </div>
                       <div className="space-y-2">
@@ -370,7 +411,7 @@ const AdminDashboard = () => {
                         />
                       </div>
                     </div>
-                    <Button type="submit" className="gap-2">
+                    <Button type="submit" className="gap-2" disabled={!newVideo.thumbnail}>
                       <Plus className="h-4 w-4" />
                       Add Video
                     </Button>
