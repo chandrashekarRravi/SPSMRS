@@ -5,6 +5,7 @@ import EventsTicker from '@/components/home/EventsTicker';
 import SchoolStats from '@/components/home/SchoolStats';
 import AcademicsSnapshots from '@/components/home/AcademicsSnapshots';
 import Testimonials from '@/components/home/Testimonials';
+import NewsSection from '@/components/home/NewsSection';
 
 const Index = () => {
   return (
@@ -15,6 +16,7 @@ const Index = () => {
         <EventsTicker />
         <SchoolStats />
         <AcademicsSnapshots />
+        <NewsSection />
         <Testimonials />
       </main>
       <Footer />
