@@ -1,67 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Quote, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useContent } from '@/contexts/ContentContext';
 import { Button } from '@/components/ui/button';
-
-const testimonials = [
-  {
-    id: 1,
-    name: { en: 'Priya Sharma', kn: 'ಪ್ರಿಯಾ ಶರ್ಮಾ' },
-    role: { en: 'Parent', kn: 'ಪೋಷಕರು' },
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
-    quote: {
-      en: 'Chaitanya Gurukula transformed my child\'s learning experience. The teachers are incredibly dedicated and the holistic approach to education is truly remarkable.',
-      kn: 'ಚೈತನ್ಯ ಗುರುಕುಲವು ನನ್ನ ಮಗುವಿನ ಕಲಿಕೆಯ ಅನುಭವವನ್ನು ಬದಲಾಯಿಸಿದೆ. ಶಿಕ್ಷಕರು ಅತ್ಯಂತ ಸಮರ್ಪಿತರಾಗಿದ್ದಾರೆ ಮತ್ತು ಶಿಕ್ಷಣಕ್ಕೆ ಸಮಗ್ರ ವಿಧಾನ ನಿಜವಾಗಿಯೂ ಗಮನಾರ್ಹವಾಗಿದೆ.',
-    },
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: { en: 'Rajesh Kumar', kn: 'ರಾಜೇಶ್ ಕುಮಾರ್' },
-    role: { en: 'Alumni (Batch 2018)', kn: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿ (2018 ಬ್ಯಾಚ್)' },
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
-    quote: {
-      en: 'The values and education I received here laid the foundation for my success. I\'m now pursuing my dream career in engineering, all thanks to this incredible institution.',
-      kn: 'ನಾನು ಇಲ್ಲಿ ಪಡೆದ ಮೌಲ್ಯಗಳು ಮತ್ತು ಶಿಕ್ಷಣವು ನನ್ನ ಯಶಸ್ಸಿಗೆ ಅಡಿಪಾಯ ಹಾಕಿತು. ಈ ಅದ್ಭುತ ಸಂಸ್ಥೆಯ ಕೃಪೆಯಿಂದ ನಾನು ಇಂಜಿನಿಯರಿಂಗ್‌ನಲ್ಲಿ ನನ್ನ ಕನಸಿನ ವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತಿದ್ದೇನೆ.',
-    },
-    rating: 5,
-  },
-  {
-    id: 3,
-    name: { en: 'Lakshmi Devi', kn: 'ಲಕ್ಷ್ಮಿ ದೇವಿ' },
-    role: { en: 'Parent', kn: 'ಪೋಷಕರು' },
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
-    quote: {
-      en: 'What sets this school apart is the perfect balance between academics and extracurricular activities. My daughter has flourished in every way possible.',
-      kn: 'ಈ ಶಾಲೆಯನ್ನು ವಿಶೇಷವಾಗಿಸುವುದು ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಪಠ್ಯೇತರ ಚಟುವಟಿಕೆಗಳ ನಡುವಿನ ಪರಿಪೂರ್ಣ ಸಮತೋಲನ. ನನ್ನ ಮಗಳು ಎಲ್ಲಾ ರೀತಿಯಲ್ಲಿ ಅರಳಿದ್ದಾಳೆ.',
-    },
-    rating: 5,
-  },
-  {
-    id: 4,
-    name: { en: 'Arun Hegde', kn: 'ಅರುಣ್ ಹೆಗ್ಡೆ' },
-    role: { en: 'Alumni (Batch 2015)', kn: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿ (2015 ಬ್ಯಾಚ್)' },
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-    quote: {
-      en: 'The discipline, respect, and knowledge I gained at Chaitanya Gurukula continue to guide me. It\'s more than a school—it\'s a family.',
-      kn: 'ಚೈತನ್ಯ ಗುರುಕುಲದಲ್ಲಿ ನಾನು ಪಡೆದ ಶಿಸ್ತು, ಗೌರವ ಮತ್ತು ಜ್ಞಾನವು ನನಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಿದೆ. ಇದು ಶಾಲೆಗಿಂತ ಹೆಚ್ಚು—ಇದು ಒಂದು ಕುಟುಂಬ.',
-    },
-    rating: 5,
-  },
-];
 
 const Testimonials = () => {
   const { language } = useLanguage();
+  const { testimonials } = useContent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || testimonials.length === 0) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, testimonials.length]);
 
   const goToPrev = () => {
     setIsAutoPlaying(false);
@@ -72,6 +27,8 @@ const Testimonials = () => {
     setIsAutoPlaying(false);
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
+
+  if (testimonials.length === 0) return null;
 
   const currentTestimonial = testimonials[currentIndex];
 
@@ -134,7 +91,7 @@ const Testimonials = () => {
 
             {/* Navigation */}
             <div className="flex items-center justify-between mt-8 pt-6 border-t border-border">
-              <div className="flex gap-2">
+              <div className="flex gap-2 flex-wrap">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
