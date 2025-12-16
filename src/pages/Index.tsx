@@ -3,7 +3,8 @@ import Footer from '@/components/layout/Footer';
 import HeroCarousel from '@/components/home/HeroCarousel';
 import EventsTicker from '@/components/home/EventsTicker';
 import SchoolStats from '@/components/home/SchoolStats';
-import GalleryPreview from '@/components/home/GalleryPreview';
+import AcademicsSnapshots from '@/components/home/AcademicsSnapshots';
+import Testimonials from '@/components/home/Testimonials';
 
 const Index = () => {
   return (
@@ -13,7 +14,8 @@ const Index = () => {
         <HeroCarousel />
         <EventsTicker />
         <SchoolStats />
-        <GalleryPreview />
+        <AcademicsSnapshots />
+        <Testimonials />
       </main>
       <Footer />
     </div>
