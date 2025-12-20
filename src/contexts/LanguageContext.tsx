@@ -27,6 +27,10 @@ const translations: Translations = {
   heroDescription: { en: 'A premier institution dedicated to holistic education, blending traditional values with modern learning methodologies.', kn: 'ಸಮಗ್ರ ಶಿಕ್ಷಣಕ್ಕೆ ಮೀಸಲಾದ ಪ್ರಮುಖ ಸಂಸ್ಥೆ, ಸಾಂಪ್ರದಾಯಿಕ ಮೌಲ್ಯಗಳನ್ನು ಆಧುನಿಕ ಕಲಿಕಾ ವಿಧಾನಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸುತ್ತದೆ.' },
   exploreMore: { en: 'Explore More', kn: 'ಇನ್ನಷ್ಟು ಅನ್ವೇಷಿಸಿ' },
   applyNow: { en: 'Apply Now', kn: 'ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' },
+  applyNowTitle: { en: 'Join Our School Family!', kn: 'ನಮ್ಮ ಶಾಲೆಯ ಕುಟುಂಬಕ್ಕೆ ಸೇರಿ!' },
+  applyNowDescription: { en: 'Admissions are now open for the upcoming academic year. Give your child the gift of quality education.', kn: 'ಮುಂಬರುವ ಶೈಕ್ಷಣಿಕ ವರ್ಷಕ್ಕೆ ಪ್ರವೇಶಗಳು ಈಗ ತೆರೆದಿವೆ. ನಿಮ್ಮ ಮಗುವಿಗೆ ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣದ ಉಡುಗೊರೆ ನೀಡಿ.' },
+  maybeLater: { en: 'Maybe Later', kn: 'ನಂತರ' },
+  limitedSeats: { en: 'Limited seats available. Apply early!', kn: 'ಸೀಮಿತ ಸೀಟುಗಳು ಲಭ್ಯವಿದೆ. ಬೇಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ!' },
   
   // Events
   upcomingEvents: { en: 'Upcoming Events', kn: 'ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳು' },
