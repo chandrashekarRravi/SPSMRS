@@ -53,7 +53,7 @@ const Login = () => {
                 {t('login')}
               </h1>
               <p className="text-muted-foreground mt-2">
-                Welcome back to Chaitanya Gurukula
+                Welcome back to SPSMRS
               </p>
             </div>
 

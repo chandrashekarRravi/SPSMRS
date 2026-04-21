@@ -47,7 +47,7 @@ const Signup = () => {
     if (success) {
       toast({
         title: 'Account Created!',
-        description: 'Welcome to Chaitanya Gurukula.',
+        description: 'Welcome to SPSMRS.',
       });
       navigate('/dashboard');
     } else {
@@ -73,7 +73,7 @@ const Signup = () => {
                 {t('signup')}
               </h1>
               <p className="text-muted-foreground mt-2">
-                Join the Chaitanya Gurukula family
+                Join the SPSMRS family
               </p>
             </div>
 

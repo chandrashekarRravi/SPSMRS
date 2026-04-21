@@ -42,7 +42,7 @@ const Testimonials = () => {
             {language === 'en' ? 'Testimonials' : 'ಪ್ರಶಂಸಾಪತ್ರಗಳು'}
           </span>
           <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {language === 'en' ? 'Voices of Chaitanya Gurukula' : 'ಚೈತನ್ಯ ಗುರುಕುಲದ ಧ್ವನಿಗಳು'}
+            {language === 'en' ? 'Voices of SPSMRS' : 'SPSMRS ನ ಧ್ವನಿಗಳು'}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             {language === 'en'

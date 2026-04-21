@@ -112,7 +112,7 @@ const initialTestimonials: Testimonial[] = [
     name: { en: 'Priya Sharma', kn: 'ಪ್ರಿಯಾ ಶರ್ಮಾ' },
     role: { en: 'Parent', kn: 'ಪೋಷಕರು' },
     image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
-    quote: { en: 'Chaitanya Gurukula transformed my child\'s learning experience. The teachers are incredibly dedicated and the holistic approach to education is truly remarkable.', kn: 'ಚೈತನ್ಯ ಗುರುಕುಲವು ನನ್ನ ಮಗುವಿನ ಕಲಿಕೆಯ ಅನುಭವವನ್ನು ಬದಲಾಯಿಸಿದೆ. ಶಿಕ್ಷಕರು ಅತ್ಯಂತ ಸಮರ್ಪಿತರಾಗಿದ್ದಾರೆ.' },
+    quote: { en: 'SPSMRS transformed my child\'s learning experience. The teachers are incredibly dedicated and the holistic approach to education is truly remarkable.', kn: 'SPSMRS ನನ್ನ ಮಗುವಿನ ಕಲಿಕೆಯ ಅನುಭವವನ್ನು ಬದಲಾಯಿಸಿದೆ. ಶಿಕ್ಷಕರು ಅತ್ಯಂತ ಸಮರ್ಪಿತರಾಗಿದ್ದಾರೆ.' },
     rating: 5,
   },
   {
@@ -136,7 +136,7 @@ const initialTestimonials: Testimonial[] = [
     name: { en: 'Arun Hegde', kn: 'ಅರುಣ್ ಹೆಗ್ಡೆ' },
     role: { en: 'Alumni (Batch 2015)', kn: 'ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿ (2015 ಬ್ಯಾಚ್)' },
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-    quote: { en: 'The discipline, respect, and knowledge I gained at Chaitanya Gurukula continue to guide me. It\'s more than a school—it\'s a family.', kn: 'ಚೈತನ್ಯ ಗುರುಕುಲದಲ್ಲಿ ನಾನು ಪಡೆದ ಶಿಸ್ತು, ಗೌರವ ಮತ್ತು ಜ್ಞಾನವು ನನಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಿದೆ.' },
+    quote: { en: 'The discipline, respect, and knowledge I gained at SPSMRS continue to guide me. It\'s more than a school—it\'s a family.', kn: 'SPSMRS ನಲ್ಲಿ ನಾನು ಪಡೆದ ಶಿಸ್ತು, ಗೌರವ ಮತ್ತು ಜ್ಞಾನವು ನನಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಿದೆ.' },
     rating: 5,
   },
   {

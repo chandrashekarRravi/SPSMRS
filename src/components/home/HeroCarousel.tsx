@@ -3,22 +3,24 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Link } from 'react-router-dom';
+import hero1 from '@/assets/hero1.jpg';
+import hero2 from '@/assets/hero2.jpg';
 
 const heroImages = [
   {
-    url: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1920&q=80',
+    url: 'https://spsmrs.org/wp-content/uploads/2024/06/spsmrs-cbse-residential-school.webp',
     alt: 'Students in classroom',
   },
   {
-    url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&q=80',
+    url: 'https://spsmrs.org/wp-content/uploads/2024/06/spsmrs-pre-school.webp',
     alt: 'School library',
   },
   {
-    url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1920&q=80',
+    url: 'https://spsmrs.org/wp-content/uploads/2024/06/spsmrs-icse-residential-school.webp',
     alt: 'Students learning',
   },
   {
-    url: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1920&q=80',
+    url: 'https://spsmrs.org/wp-content/uploads/2024/07/spsmrs-puc-science-residential-college.webp',
     alt: 'School activities',
   },
 ];

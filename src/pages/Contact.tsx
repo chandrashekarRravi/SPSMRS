@@ -28,9 +28,9 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Phone, label: t('phone'), value: '+91 98765 43210', href: 'tel:+919876543210' },
-    { icon: Mail, label: t('email'), value: 'info@chaitanyagurukula.edu', href: 'mailto:info@chaitanyagurukula.edu' },
-    { icon: MapPin, label: t('address'), value: '123 Education Lane, Bangalore, Karnataka 560001', href: 'https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001' },
+    { icon: Phone, label: t('phone'), value: '+91 8970071100', href: 'tel:+91 8970071100' },
+    { icon: Mail, label: t('email'), value: 'contact@spsmrs.org', href: 'mailto:contact@spsmrs.org' },
+    { icon: MapPin, label: t('address'), value: 'Smt Pushpa Shamanur Mahalingappa Residential School, 1st Main Rd, Swami Vivekananda Badavane, Davanagere, Karnataka 577004', href: 'https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001' },
     { icon: Clock, label: 'Office Hours', value: 'Mon - Sat: 8:00 AM - 5:00 PM', href: 'https://maps.google.com/?q=123+Education+Lane,+Bangalore,+Karnataka+560001' },
   ];
 
@@ -135,7 +135,7 @@ const Contact = () => {
                 {/* Map Embed */}
                 <div className="bg-card rounded-2xl overflow-hidden card-shadow h-[300px]">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9852110646!2d77.5945627!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzE3LjgiTiA3N8KwMzUnNDAuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6419.473483881215!2d75.904681!3d14.441085999999999!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bba2560bbdd9b0d%3A0xc03d0d740a2bf872!2sSmt%20Pushpa%20Shamanur%20Mahalingappa%20Residential%20School%2C%201st%20Main%20Rd%2C%20Swami%20Vivekananda%20Badavane%2C%20Davanagere%2C%20Karnataka%20577004!5e1!3m2!1sen!2sin!4v1775647450215!5m2!1sen!2sin" 
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}

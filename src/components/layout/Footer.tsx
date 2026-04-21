@@ -16,7 +16,7 @@ const Footer = () => {
               <div className="w-12 h-12 rounded-full bg-primary-foreground/20 flex items-center justify-center">
                 <span className="font-heading font-bold text-xl">CG</span>
               </div>
-              <span className="font-heading font-semibold text-xl">Chaitanya Gurukula</span>
+              <span className="font-heading font-semibold text-xl">SPSMRS</span>
             </div>
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               {t('heroDescription')}
@@ -112,8 +112,8 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-primary-foreground/20 text-center">
-          <p className="text-primary-foreground/60 text-sm">
-            © {currentYear} Chaitanya Gurukula. All rights reserved.
+          <p className="text-primary-foreground/60v text-sm">
+            © {currentYear} SPSMRS. All rights reserved.
           </p>
         </div>
       </div>

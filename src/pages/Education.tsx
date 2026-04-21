@@ -43,8 +43,8 @@ const Education = () => {
       icon: GraduationCap,
       title: t('highSchool'),
       description: t('highSchoolDesc'),
-      image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80',
-      ageGroup: '11 - 18 years (Grades 6-12)',
+      image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80',
+      ageGroup: '11 - 15 years (Grades 6-10)',
       features: [
         'CBSE/State board curriculum',
         'Science, Commerce, Arts streams',

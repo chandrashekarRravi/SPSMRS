@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe, User, LogOut, Settings } from 'lucide-react';
+import { Menu, X, Globe, User, LogOut, Settings, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -20,7 +20,18 @@ const Navbar = () => {
   const navLinks = [
     { path: '/', label: 'home' },
     { path: '/about', label: 'about' },
-    { path: '/education', label: 'education' },
+    { 
+      path: '/education', 
+      label: 'education',
+      subItems: [
+        { path: '/education/kindergarten', label: 'Kindergarten' },
+        { path: '/education/cbse', label: 'CBSE School' },
+        { path: '/education/icse', label: 'ICSE School' },
+        { path: '/education/pu-girls', label: 'PU For Girls' },
+        { path: '/education/pu-boys', label: 'PU For Boys' },
+        { path: '/education/longterm', label: 'Longterm' }
+      ]
+    },
     { path: '/gallery', label: 'gallery' },
     { path: '/contact', label: 'contact' },
   ];
@@ -38,27 +49,53 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
             <div className="w-10 h-10 md:w-12 md:h-12 rounded-full hero-gradient flex items-center justify-center">
-              <span className="text-primary-foreground font-heading font-bold text-lg md:text-xl">CG</span>
+              <span className="text-primary-foreground font-heading font-bold text-lg md:text-xl">SP</span>
             </div>
             <span className="font-heading font-semibold text-lg md:text-xl text-foreground hidden sm:block">
-              Chaitanya Gurukula
+              SPSMRS
             </span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  isActive(link.path)
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                {t(link.label)}
-              </Link>
+              link.subItems ? (
+                <DropdownMenu key={link.path}>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      className={`px-4 py-2 rounded-lg font-medium transition-colors outline-none cursor-pointer flex items-center gap-1 ${
+                        isActive(link.path) || link.subItems.some(sub => isActive(sub.path))
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {t(link.label)}
+                      <ChevronDown className="h-4 w-4 opacity-50" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-48">
+                    {link.subItems.map((subItem) => (
+                      <DropdownMenuItem key={subItem.path} asChild>
+                        <Link to={subItem.path} className="w-full cursor-pointer">
+                          {subItem.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                    isActive(link.path)
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  }`}
+                >
+                  {t(link.label)}
+                </Link>
+              )
             ))}
           </div>
 
@@ -132,18 +169,43 @@ const Navbar = () => {
           <div className="lg:hidden py-4 border-t border-border animate-slide-in">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`px-4 py-3 rounded-lg font-medium transition-colors ${
-                    isActive(link.path)
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  {t(link.label)}
-                </Link>
+                <div key={link.path} className="flex flex-col">
+                  {link.subItems ? (
+                    <>
+                      <div className="px-4 py-3 font-medium text-foreground">
+                        {t(link.label)}
+                      </div>
+                      <div className="flex flex-col ml-4 border-l-2 border-border pl-2 gap-1 mb-2">
+                        {link.subItems.map((sub) => (
+                          <Link
+                            key={sub.path}
+                            to={sub.path}
+                            onClick={() => setIsOpen(false)}
+                            className={`px-4 py-2 rounded-lg font-medium transition-colors text-sm ${
+                              isActive(sub.path)
+                                ? 'bg-primary/10 text-primary'
+                                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                            }`}
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <Link
+                      to={link.path}
+                      onClick={() => setIsOpen(false)}
+                      className={`px-4 py-3 rounded-lg font-medium transition-colors ${
+                        isActive(link.path)
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {t(link.label)}
+                    </Link>
+                  )}
+                </div>
               ))}
               {!isAuthenticated && (
                 <div className="flex gap-2 mt-4 pt-4 border-t border-border">

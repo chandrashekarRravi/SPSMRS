@@ -6,42 +6,50 @@
 
 @layer base {
   :root {
-    --background: 45 30% 98%;
-    --foreground: 200 50% 15%;
+    /* * ELEGANT LIGHT THEME 
+     * New Background: Cooler, clean off-white
+     * New Foreground: Deep, legible charcoal 
+     */
+    --background: 210 20% 98%;
+    --foreground: 210 40% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 200 50% 15%;
+    --card-foreground: 210 40% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 200 50% 15%;
+    --popover-foreground: 210 40% 12%;
 
-    --primary: 195 70% 25%;
-    --primary-foreground: 45 30% 98%;
+    /* New Primary: Deep, authoritative navy/blue */
+    --primary: 210 70% 30%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 80% 55%;
-    --secondary-foreground: 200 50% 15%;
+    /* New Secondary: Muted ochre/bronze for sophistication */
+    --secondary: 30 75% 50%;
+    --secondary-foreground: 210 40% 12%;
 
-    --muted: 45 20% 92%;
-    --muted-foreground: 200 20% 45%;
+    --muted: 210 20% 92%;
+    --muted-foreground: 210 20% 45%;
 
-    --accent: 40 80% 55%;
-    --accent-foreground: 200 50% 15%;
+    /* New Accent: Matches secondary */
+    --accent: 30 75% 50%;
+    --accent-foreground: 210 40% 12%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 45 30% 98%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 200 20% 85%;
-    --input: 200 20% 85%;
-    --ring: 195 70% 25%;
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 210 70% 30%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(195 70% 25%) 0%, hsl(200 60% 35%) 100%);
-    --gold-gradient: linear-gradient(135deg, hsl(40 80% 55%) 0%, hsl(35 85% 50%) 100%);
-    --card-shadow: 0 4px 20px -2px hsl(200 50% 15% / 0.08);
-    --card-shadow-hover: 0 8px 30px -4px hsl(200 50% 15% / 0.12);
+    /* Custom tokens based on new primary/secondary colors */
+    --hero-gradient: linear-gradient(135deg, hsl(210, 50%, 40%) 0%, hsl(210 70% 30%) 100%);
+    --gold-gradient: linear-gradient(135deg, hsl(30 75% 50%) 0%, hsl(25 80% 45%) 100%);
+    --card-shadow: 0 4px 20px -2px hsl(210 40% 12% / 0.08);
+    --card-shadow-hover: 0 8px 30px -4px hsl(210 40% 12% / 0.12);
 
+    /* Sidebar tokens (kept similar to original for sidebar-specific design) */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -49,49 +57,60 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 210 70% 30%; /* Changed to match new primary ring color */
 
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Source Sans 3', sans-serif;
   }
 
   .dark {
-    --background: 200 50% 8%;
-    --foreground: 45 30% 95%;
+    /* * ELEGANT DARK THEME 
+     * New Background: Deep space gray/blue
+     * New Foreground: Soft, legible off-white 
+     */
+    --background: 210 30% 10%;
+    --foreground: 30 20% 90%;
 
-    --card: 200 45% 12%;
-    --card-foreground: 45 30% 95%;
+    --card: 210 35% 15%;
+    --card-foreground: 30 20% 90%;
 
-    --popover: 200 45% 12%;
-    --popover-foreground: 45 30% 95%;
+    --popover: 210 35% 15%;
+    --popover-foreground: 30 20% 90%;
 
-    --primary: 195 60% 45%;
-    --primary-foreground: 200 50% 8%;
+    /* New Primary: Bright blue for contrast against dark background */
+    --primary: 210 80% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 70% 50%;
-    --secondary-foreground: 200 50% 8%;
+    /* New Secondary: Lighter ochre for visibility against dark background */
+    --secondary: 30 75% 70%;
+    --secondary-foreground: 210 30% 10%;
 
-    --muted: 200 30% 18%;
-    --muted-foreground: 45 15% 65%;
+    --muted: 210 30% 18%;
+    --muted-foreground: 30 15% 65%;
 
-    --accent: 40 70% 50%;
-    --accent-foreground: 200 50% 8%;
+    /* New Accent: Matches secondary */
+    --accent: 30 75% 70%;
+    --accent-foreground: 210 30% 10%;
 
     --destructive: 0 62% 45%;
-    --destructive-foreground: 45 30% 95%;
+    --destructive-foreground: 30 20% 90%;
 
-    --border: 200 30% 22%;
-    --input: 200 30% 22%;
-    --ring: 195 60% 45%;
+    --border: 210 30% 22%;
+    --input: 210 30% 22%;
+    --ring: 210 80% 60%;
 
+    /* Custom tokens based on new primary color */
+    --hero-gradient: linear-gradient(135deg, hsl(210, 40%, 48%) 0%, hsl(210 50% 18%) 100%);
+    
+    /* Sidebar tokens (kept similar to original for sidebar-specific design) */
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary: 210 80% 60%; /* Changed to match new primary color */
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 210 80% 60%; /* Changed to match new primary ring color */
   }
 }
 

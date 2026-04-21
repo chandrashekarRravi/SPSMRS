@@ -162,7 +162,7 @@ const About = () => {
                   Our Heritage
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Founded in 1985, Chaitanya Gurukula has been a beacon of educational excellence for nearly four decades. 
+                  Founded in 1985, SPSMRS has been a beacon of educational excellence for nearly four decades.  
                   What began as a small institution with just 50 students has grown into a premier educational establishment 
                   serving over 2,000 students from diverse backgrounds.
                 </p>

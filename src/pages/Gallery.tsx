@@ -22,7 +22,7 @@ const Gallery = () => {
               {t('gallery')}
             </h1>
             <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
-              Explore moments captured at Chaitanya Gurukula
+              Explore moments captured at SPSMRS
             </p>
           </div>
         </section>

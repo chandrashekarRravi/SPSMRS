@@ -11,6 +11,12 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Education from "./pages/Education";
+import Kindergarten from "./pages/education/Kindergarten";
+import CBSESchool from "./pages/education/CBSESchool";
+import ICSESchool from "./pages/education/ICSESchool";
+import PUGirls from "./pages/education/PUGirls";
+import PUBoys from "./pages/education/PUBoys";
+import Longterm from "./pages/education/Longterm";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
@@ -38,6 +44,12 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
               <Route path="/education" element={<Education />} />
+              <Route path="/education/kindergarten" element={<Kindergarten />} />
+              <Route path="/education/cbse" element={<CBSESchool />} />
+              <Route path="/education/icse" element={<ICSESchool />} />
+              <Route path="/education/pu-girls" element={<PUGirls />} />
+              <Route path="/education/pu-boys" element={<PUBoys />} />
+              <Route path="/education/longterm" element={<Longterm />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/event/:id" element={<EventDetails />} />

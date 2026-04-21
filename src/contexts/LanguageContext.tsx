@@ -22,7 +22,7 @@ const translations: Translations = {
   dashboard: { en: 'Dashboard', kn: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' },
   
   // Hero Section
-  heroTitle: { en: 'Welcome to Chaitanya Gurukula', kn: 'ಚೈತನ್ಯ ಗುರುಕುಲಕ್ಕೆ ಸ್ವಾಗತ' },
+  heroTitle: { en: 'Welcome to SPSMRS', kn: 'SPSMRS ಗೆ ಸ್ವಾಗತ' },
   heroSubtitle: { en: 'Nurturing Minds, Building Futures', kn: 'ಮನಸ್ಸುಗಳನ್ನು ಪೋಷಿಸುವುದು, ಭವಿಷ್ಯವನ್ನು ನಿರ್ಮಿಸುವುದು' },
   heroDescription: { en: 'A premier institution dedicated to holistic education, blending traditional values with modern learning methodologies.', kn: 'ಸಮಗ್ರ ಶಿಕ್ಷಣಕ್ಕೆ ಮೀಸಲಾದ ಪ್ರಮುಖ ಸಂಸ್ಥೆ, ಸಾಂಪ್ರದಾಯಿಕ ಮೌಲ್ಯಗಳನ್ನು ಆಧುನಿಕ ಕಲಿಕಾ ವಿಧಾನಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸುತ್ತದೆ.' },
   exploreMore: { en: 'Explore More', kn: 'ಇನ್ನಷ್ಟು ಅನ್ವೇಷಿಸಿ' },
@@ -41,7 +41,7 @@ const translations: Translations = {
   viewAll: { en: 'View All', kn: 'ಎಲ್ಲಾ ವೀಕ್ಷಿಸಿ' },
   
   // About Page
-  aboutTitle: { en: 'About Chaitanya Gurukula', kn: 'ಚೈತನ್ಯ ಗುರುಕುಲದ ಬಗ್ಗೆ' },
+  aboutTitle: { en: 'About SPSMRS', kn: 'SPSMRS ನ ಬಗ್ಗೆ' },
   ourMission: { en: 'Our Mission', kn: 'ನಮ್ಮ ಧ್ಯೇಯ' },
   ourVision: { en: 'Our Vision', kn: 'ನಮ್ಮ ದೃಷ್ಟಿ' },
   ourValues: { en: 'Our Values', kn: 'ನಮ್ಮ ಮೌಲ್ಯಗಳು' },
